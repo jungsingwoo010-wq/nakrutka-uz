@@ -9,10 +9,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#F4F6F5;
-    --bg-accent: rgba(15,118,110,0.08);
+    --bg:#ffffff;
+    --bg-accent: rgba(15,118,110,0.045);
     --card-bg:#ffffff;
-    --card-border:#E4E8E7;
+    --card-border:#ECEEED;
     --text-primary:#111827;
     --text-muted:#6B7280;
     --field-bg:#F7F8F8;
@@ -26,7 +26,7 @@
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
       --bg:#101514;
-      --bg-accent: rgba(45,212,191,0.07);
+      --bg-accent: rgba(45,212,191,0.06);
       --card-bg:#161D1C;
       --card-border:#263230;
       --text-primary:#F3F5F4;
@@ -64,14 +64,21 @@
     width:100%; max-width:384px;
   }
 
-  .mark{
-    width:40px; height:40px; border-radius:11px;
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:28px;
+  }
+  .brand-mark{
+    width:32px; height:32px; border-radius:9px; flex-shrink:0;
     background:linear-gradient(160deg,var(--accent),var(--accent-dark));
     display:flex; align-items:center; justify-content:center;
-    margin-bottom:24px;
-    box-shadow:0 6px 16px rgba(15,118,110,0.28);
+    box-shadow:0 6px 16px rgba(15,118,110,0.22);
   }
-  .mark svg{ width:20px; height:20px; }
+  .brand-mark svg{ width:16px; height:16px; }
+  .brand-name{
+    font-size:1.0625rem; font-weight:800; letter-spacing:-0.01em;
+    color:var(--text-primary);
+  }
 
   h1{
     font-size:1.5rem; font-weight:700; letter-spacing:-0.01em;
@@ -87,7 +94,7 @@
     border:1px solid var(--card-border);
     border-radius:16px;
     padding:28px;
-    box-shadow:0 1px 2px var(--shadow), 0 16px 40px -20px var(--shadow);
+    box-shadow:0 20px 48px -28px var(--shadow);
   }
 
   .field{ margin-bottom:18px; }
@@ -158,10 +165,13 @@
 <body>
 
   <div class="panel">
-    <div class="mark" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 3L4 7v5c0 4.5 3.2 8.2 8 9 4.8-.8 8-4.5 8-9V7l-8-4z" fill="#fff" fill-opacity="0.92"/>
-      </svg>
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 3L4 7v5c0 4.5 3.2 8.2 8 9 4.8-.8 8-4.5 8-9V7l-8-4z" fill="#fff" fill-opacity="0.92"/>
+        </svg>
+      </span>
+      <span class="brand-name">Something</span>
     </div>
 
     <h1>Xush kelibsiz</h1>
