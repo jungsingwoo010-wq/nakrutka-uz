@@ -160,6 +160,45 @@
   @media (max-width:420px){
     .card{ padding:22px; }
   }
+
+  .overlay{
+    position:fixed; inset:0;
+    background:rgba(16,21,20,0.45);
+    display:flex; align-items:center; justify-content:center;
+    padding:20px;
+    opacity:0; pointer-events:none;
+    transition:opacity .15s ease;
+    z-index:50;
+  }
+  .overlay.open{ opacity:1; pointer-events:auto; }
+  .modal{
+    width:100%; max-width:360px;
+    background:var(--card-bg);
+    border:1px solid var(--card-border);
+    border-radius:16px;
+    padding:24px;
+    box-shadow:0 24px 60px -16px rgba(0,0,0,0.3);
+    transform:translateY(8px) scale(0.98);
+    transition:transform .15s ease;
+  }
+  .overlay.open .modal{ transform:translateY(0) scale(1); }
+  .modal h2{
+    font-size:1.125rem; font-weight:700; margin-bottom:6px;
+  }
+  .modal p{
+    color:var(--text-muted); font-size:0.875rem; margin-bottom:18px; line-height:1.5;
+  }
+  .modal .field{ margin-bottom:14px; }
+  .modal-actions{
+    display:flex; gap:10px; margin-top:18px;
+  }
+  .btn-secondary{
+    flex:1; padding:11px; border-radius:9px; border:1px solid var(--field-border);
+    background:transparent; color:var(--text-primary);
+    font-family:inherit; font-size:0.875rem; font-weight:600; cursor:pointer;
+  }
+  .btn-secondary:hover{ background:var(--field-bg); }
+  .modal .submit{ flex:1; width:auto; padding:11px; font-size:0.875rem; }
 </style>
 </head>
 <body>
@@ -192,14 +231,52 @@
             <input type="checkbox" name="remember">
             Meni eslab qol
           </label>
-          <a href="#" onclick="return false;">Parolni unutdingizmi?</a>
+          <a href="#" id="forgotLink">Parolni unutdingizmi?</a>
         </div>
         <button type="submit" class="submit">Kirish</button>
         <div class="status" id="statusText"></div>
       </form>
     </div>
 
-    <p class="footer-note">Hisobingiz yo'qmi? <a href="#" onclick="return false;">Ro'yxatdan o'ting</a></p>
+    <p class="footer-note">Hisobingiz yo'qmi? <a href="#" id="signupLink">Ro'yxatdan o'ting</a></p>
+  </div>
+
+  <div class="overlay" id="forgotOverlay">
+    <div class="modal">
+      <h2>Parolni tiklash</h2>
+      <p>Hisobingizga bog'langan email manzilini kiriting — tiklash havolasini yuboramiz.</p>
+      <div class="field">
+        <label for="forgotEmail">Email</label>
+        <input class="field-input" type="email" id="forgotEmail" placeholder="email@misol.com">
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" data-close="forgotOverlay">Bekor qilish</button>
+        <button class="submit" data-send="forgotOverlay">Yuborish</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="signupOverlay">
+    <div class="modal">
+      <h2>Ro'yxatdan o'tish</h2>
+      <p>Yangi hisob yaratish uchun ma'lumotlaringizni kiriting.</p>
+      <div class="field">
+        <label for="signupName">Ism</label>
+        <input class="field-input" type="text" id="signupName" placeholder="Ismingiz">
+      </div>
+      <div class="field">
+        <label for="signupEmail">Email</label>
+        <input class="field-input" type="email" id="signupEmail" placeholder="email@misol.com">
+      </div>
+      <div class="field">
+        <label for="signupPassword">Parol</label>
+        <input class="field-input" type="password" id="signupPassword" placeholder="••••••••">
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" data-close="signupOverlay">Bekor qilish</button>
+        <button class="submit" data-send="signupOverlay">Ro'yxatdan o'tish</button>
+      </div>
+    </div>
   </div>
 
 <script>
@@ -209,6 +286,33 @@
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     status.textContent = "Bu — vizual namuna, jo'natish funksiyasi ulanmagan.";
+  });
+
+  function openModal(id){ document.getElementById(id).classList.add('open'); }
+  function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+
+  document.getElementById('forgotLink').addEventListener('click', (e) => {
+    e.preventDefault();
+    openModal('forgotOverlay');
+  });
+  document.getElementById('signupLink').addEventListener('click', (e) => {
+    e.preventDefault();
+    openModal('signupOverlay');
+  });
+
+  document.querySelectorAll('[data-close]').forEach(btn => {
+    btn.addEventListener('click', () => closeModal(btn.dataset.close));
+  });
+  document.querySelectorAll('.overlay').forEach(ov => {
+    ov.addEventListener('click', (e) => { if (e.target === ov) closeModal(ov.id); });
+  });
+  document.querySelectorAll('[data-send]').forEach(btn => {
+    btn.addEventListener('click', () => closeModal(btn.dataset.send));
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape'){
+      document.querySelectorAll('.overlay.open').forEach(ov => closeModal(ov.id));
+    }
   });
 </script>
 
